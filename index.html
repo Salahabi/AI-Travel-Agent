@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+	<!-- Screen 1: Welcome / Landing -->
+	<section id="screen-welcome" class="screen screen--active">
+		<div class="welcome-content">
+			<!-- Simple inline SVG illustration to match style -->
+			<div class="mascot" aria-hidden="true">
+				<svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+					<defs>
+						<linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+							<stop offset="0" stop-color="#e8f7f4"/>
+							<stop offset="1" stop-color="#d8f1ec"/>
+						</linearGradient>
+					</defs>
+					<circle cx="120" cy="100" r="88" fill="url(#g)" stroke="#0b0b0b" stroke-width="4"/>
+					<!-- suitcase -->
+					<rect x="160" y="120" width="40" height="40" rx="6" fill="#bfe9e1" stroke="#0b0b0b" stroke-width="4"/>
+					<rect x="168" y="108" width="24" height="12" rx="4" fill="#bfe9e1" stroke="#0b0b0b" stroke-width="4"/>
+					<path d="M182 128 l6 10 l6 -10" stroke="#0b0b0b" stroke-width="4" fill="none"/>
+					<!-- cat simplified -->
+					<path d="M95 138 q25 14 50 0 v-36 q0-40 -25-40 q-25 0 -25 40z" fill="#ffffff" stroke="#0b0b0b" stroke-width="4"/>
+					<circle cx="110" cy="92" r="4" fill="#0b0b0b"/>
+					<circle cx="130" cy="92" r="4" fill="#0b0b0b"/>
+					<path d="M115 102 q5 6 10 0" stroke="#0b0b0b" stroke-width="4" fill="none" stroke-linecap="round"/>
+					<path d="M90 72 l12 8 l12 -8 l12 8 l12 -8" stroke="#0b0b0b" stroke-width="4" fill="#e6f4f1"/>
+					<path d="M96 138 q-10 14 -26 14" stroke="#0b0b0b" stroke-width="4" fill="none" stroke-linecap="round"/>
+					<path d="M144 138 q10 14 26 14" stroke="#0b0b0b" stroke-width="4" fill="none" stroke-linecap="round"/>
+				</svg>
+			</div>
+			<button id="btn-begin" class="btn btn-primary" type="button">Let's Begin</button>
+		</div>
+	</section>
+
+	<!-- Screen 2: Trip Form -->
+	<section id="screen-form" class="screen">
+		<div class="form-wrap">
+			<h2 class="title">Number of travellers</h2>
+			<div class="stepper" role="group" aria-label="Number of travellers">
+				<button class="stepper-btn" id="travellers-decr" aria-label="Decrease">-</button>
+				<div class="stepper-value" id="travellers-count" aria-live="polite">1</div>
+				<button class="stepper-btn" id="travellers-incr" aria-label="Increase">+</button>
+			</div>
+
+			<label class="label">Flying from</label>
+			<input class="pill input" id="from-city" type="text" placeholder="New York City" />
+
+			<label class="label">Flying to</label>
+			<input class="pill input" id="to-city" type="text" placeholder="Paris" />
+
+			<label class="label">From Date</label>
+			<input class="pill input" id="date-from" type="date" />
+
+			<label class="label">To Date</label>
+			<input class="pill input" id="date-to" type="date" />
+
+			<label class="label">Budget</label>
+			<div class="pill input input-money">
+				<span class="prefix">$</span>
+				<input id="budget" type="number" inputmode="decimal" placeholder="5000" aria-label="Budget" />
+			</div>
+
+			<button id="btn-plan" class="btn btn-primary" type="button">Plan my Trip!</button>
+		</div>
+	</section>
+
+	<!-- Screen 3: Trip Summary -->
+	<section id="screen-summary" class="screen">
+		<div class="summary-wrap">
+			<h2 class="title">Your Trip</h2>
+			
+			<div class="trip-overview">
+				<div class="date-pill">
+					<span class="arrow">→</span>
+					<span id="summary-date-from">30th Aug 25</span>
+				</div>
+				<div class="date-pill">
+					<span id="summary-date-to">10th Sep 25</span>
+					<span class="arrow">←</span>
+				</div>
+				<div class="route-pill">
+					<span id="summary-route">From → To</span>
+				</div>
+			</div>
+
+			<div class="section">
+				<h3 class="section-title">Weather</h3>
+				<div class="info-pill">
+					<span id="summary-weather">You can expect the weather to be quite mild. Low will be 19° and high will be 25°</span>
+				</div>
+			</div>
+
+			<div class="section">
+				<h3 class="section-title">Flights</h3>
+				<div class="info-pill">
+					<span id="summary-flights">The best option for you is with Delta Airlines with a layover in Oslo</span>
+					<button class="book-btn" type="button">Book</button>
+				</div>
+			</div>
+
+			<div class="section">
+				<h3 class="section-title">Hotel</h3>
+				<div class="info-pill">
+					<span id="summary-hotel">We recommend you stay at the Premiere Inn hotel in central Paris</span>
+					<button class="book-btn" type="button">Book</button>
+				</div>
+			</div>
+		</div>
+	</section>
+	<script type="module" src="index.js"></script>
+</body>
+
+</html>

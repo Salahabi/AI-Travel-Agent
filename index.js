@@ -57,7 +57,7 @@ async function agent(query) {
                     tool_call_id: toolCall.id,
                     role: "tool",
                     name: functionName,
-                    content: functionResponse
+                    content: JSON.stringify(functionResponse) //functionResponse
                 })
             }
         }
@@ -140,6 +140,8 @@ document.getElementById('btn-plan')?.addEventListener('click', () => {
     
     // Show the summary screen
     showScreen(screenSummary)
+
+    agent(`I am planning a trip from ${formData.fromCity} to ${formData.toCity} for ${formData.travellers} travellers between ${formData.dateFrom} and ${formData.dateTo}. My budget is $${formData.budget}. Can you provide the weather condition during my stay?`)
 })
 
 // Function to populate trip summary with form data

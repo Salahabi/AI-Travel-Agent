@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "openai": "4.19.1",
-    "vite": "latest"
-  },
-  "devDependencies": {}
+    "vite": "^7.1.5"
+  }
 }

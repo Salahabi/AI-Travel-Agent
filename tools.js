@@ -1,16 +1,16 @@
-export async function getCurrentWeather({ location, unit = "fahrenheit" }) {
-    const weather = {
-        location,
-        temperature: "75",
-        unit,
-        forecast: "sunny"
-    }
-    return JSON.stringify(weather)
-}
+// export async function getCurrentWeather({ location, unit = "celsius" }) {
+//     const weather = {
+//         location,
+//         temperature: "75",
+//         unit,
+//         forecast: "sunny"
+//     }
+//     return JSON.stringify(weather)
+// }
 
-async function getWeatherNodeJS({ lon, lat, unit = "fahrenheit" }) {
+export async function getCurrentWeather({ lon, lat, unit = "fahrenheit" }) {
     try {
-        const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}`);
+        const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${import.meta.env.VITE_WEATHER_API_KEY}&units=${unit === "celsius" ? "metric" : "imperial"}`);
         const data = await response.json();
         console.log('Weather data (Node.js):', data);
         return data;

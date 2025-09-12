@@ -43,7 +43,7 @@ async function agent(query) {
         const { tool_calls: toolCalls } = message
         messages.push(message)
         if (finishReason === "stop") {
-            console.log(message.content)
+            console.log("message.content", message.content)
             console.log("AGENT ENDING")
             return
         }else if (finishReason === "tool_calls") {  

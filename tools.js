@@ -8,7 +8,7 @@ export async function getCurrentWeather({ location, unit = "fahrenheit" }) {
     return JSON.stringify(weather)
 }
 
-async function getWeatherNodeJS() {
+async function getWeatherNodeJS({ lon, lat, unit = "fahrenheit" }) {
     try {
         const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}`);
         const data = await response.json();
@@ -89,9 +89,13 @@ export const tools = [
             parameters: {
                 type: "object",
                 properties: {
-                    location: {
+                    lon: {
                         type: "string",
-                        description: "The location from where to get the weather"
+                        description: "The location longitude from where to get the weather"
+                    },
+                    lat: {
+                        type: "string",
+                        description: "The location latitude from where to get the weather"
                     },
                     unit: {
                         type: "string",

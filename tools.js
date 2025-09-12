@@ -1,16 +1,7 @@
-// export async function getCurrentWeather({ location, unit = "celsius" }) {
-//     const weather = {
-//         location,
-//         temperature: "75",
-//         unit,
-//         forecast: "sunny"
-//     }
-//     return JSON.stringify(weather)
-// }
 
-export async function getCurrentWeather({ lon, lat, unit = "fahrenheit" }) {
+export async function getCurrentWeather({ city, unit = "celsius" }) {
     try {
-        const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${import.meta.env.VITE_WEATHER_API_KEY}&units=${unit === "celsius" ? "metric" : "imperial"}`);
+        const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${import.meta.env.VITE_WEATHER_API_KEY}&units=${unit === "celsius" ? "metric" : "imperial"}`);
         const data = await response.json();
         console.log('Weather data (Node.js):', data);
         return data;
@@ -18,67 +9,9 @@ export async function getCurrentWeather({ lon, lat, unit = "fahrenheit" }) {
         console.error('Error in Node.js:', error);
     }
 }
-// export async function getLocation() {
-//     return "San Diego, CA"
-// }
 
-// export async function getLocation() {
-//   try {
-//     const response = await fetch('https://ipapi.co/json/')
-//     const text = await response.json()
-//     return JSON.stringify(text)
-//   } catch (err) {
-//     console.log(err)
-//   }
-// }
-
-// CORS-friendly location function using a different approach
-export async function getLocation() {
-    try {
-        // Option 1: Use browser's geolocation API (requires user permission)
-        if (navigator.geolocation) {
-            return new Promise((resolve) => {
-                navigator.geolocation.getCurrentPosition(
-                    (position) => {
-                        const location = {
-                            latitude: position.coords.latitude,
-                            longitude: position.coords.longitude,
-                            city: "Unknown City", // Would need reverse geocoding for actual city
-                            country: "Unknown Country"
-                        }
-                        resolve(JSON.stringify(location))
-                    },
-                    (error) => {
-                        console.log("Geolocation error:", error)
-                        // Fallback to default location
-                        const fallbackLocation = {
-                            city: "San Francisco",
-                            country: "US",
-                            note: "Using fallback location due to geolocation error"
-                        }
-                        resolve(JSON.stringify(fallbackLocation))
-                    }
-                )
-            })
-        } else {
-            // Fallback if geolocation is not supported
-            const fallbackLocation = {
-                city: "San Francisco", 
-                country: "US",
-                note: "Geolocation not supported, using fallback location"
-            }
-            return JSON.stringify(fallbackLocation)
-        }
-    } catch (err) {
-        console.log("Location error:", err)
-        // Return fallback location as string
-        const fallbackLocation = {
-            city: "San Francisco",
-            country: "US", 
-            note: "Error getting location, using fallback"
-        }
-        return JSON.stringify(fallbackLocation)
-    }
+export async function getBookingDetails() {
+        return "The best airline for your trip is AirExample. The best hotel is HotelExample. The total cost for flights and accommodation is $1200.";
 }
 export const tools = [
     {
@@ -89,28 +22,20 @@ export const tools = [
             parameters: {
                 type: "object",
                 properties: {
-                    lon: {
+                    city: {
                         type: "string",
-                        description: "The location longitude from where to get the weather"
-                    },
-                    lat: {
-                        type: "string",
-                        description: "The location latitude from where to get the weather"
-                    },
-                    unit: {
-                        type: "string",
-                        enum: ["celsius", "fahrenheit"]
+                        description: "The city name from where to get the weather"
                     }
                 },
-                required: ["location"]
+                required: ["city"]
             }
         }
     },
     {
         type: "function",
         function: {
-            name: "getLocation",
-            description: "Get the user's current location",
+            name: "getBookingDetails",
+            description: "Get the flight and hotel booking details",
             parameters: {
                 type: "object",
                 properties: {}

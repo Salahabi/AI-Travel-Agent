@@ -1,5 +1,5 @@
 import OpenAI from "openai";
-import { getCurrentWeather, getLocation, tools } from "./tools"
+import { getCurrentWeather, getBookingDetails, tools } from "./tools"
 
 
 export const openai = new OpenAI({
@@ -11,7 +11,7 @@ export const openai = new OpenAI({
 
 const availableFunctions = {
     getCurrentWeather,
-    getLocation
+    getBookingDetails
 }
 async function getChatResponse(chatMessages) {
     try {
@@ -28,7 +28,7 @@ async function getChatResponse(chatMessages) {
 
 async function agent(query) {
     const messages = [
-        { role: "system", content: "You are a helpful AI agent. Give highly specific answers based on the information you're provided. Prefer to gather information with the tools provided to you rather than giving basic, generic answers." },
+        { role: "system", content: "You are a helpful AI agent. Give highly specific answers based on the information you're provided. Prefer to gather information with the tools provided to you rather than giving basic, generic answers. Please stick to 20 to 30 words response only" },
         { role: "user", content: query }
     ]
 
@@ -52,7 +52,8 @@ async function agent(query) {
                 const functionToCall = availableFunctions[functionName]
                 const functionArgs = JSON.parse(toolCall.function.arguments)
                 const functionResponse = await functionToCall(functionArgs)
-                console.log(functionResponse)
+                console.log("functionName:", functionName)
+                console.log("functionResponse:", functionResponse)
                 messages.push({
                     tool_call_id: toolCall.id,
                     role: "tool",
@@ -64,10 +65,6 @@ async function agent(query) {
     }
         
     }
-
-
-
-
 
 
 // Simple three-screen navigation and control interactions
@@ -141,7 +138,7 @@ document.getElementById('btn-plan')?.addEventListener('click', () => {
     // Show the summary screen
     showScreen(screenSummary)
 
-    agent(`I am planning a trip from ${formData.fromCity} to ${formData.toCity} for ${formData.travellers} travellers between ${formData.dateFrom} and ${formData.dateTo}. My budget is $${formData.budget}. Can you provide the weather condition during my stay?`)
+    agent(`I am planning a trip from ${formData.fromCity} to ${formData.toCity} for ${formData.travellers} travellers between ${formData.dateFrom} and ${formData.dateTo}. My budget is $${formData.budget}. Can you provide flight and hotel booking details along ith the weather condition of the city I go to? plase provide the answer following this template: "You can expect the weather to be quite xxxx. Low will be xxx and high will be xxx".`)
 })
 
 // Function to populate trip summary with form data

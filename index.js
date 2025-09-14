@@ -1,5 +1,5 @@
 import OpenAI from "openai";
-import { getCurrentWeather, getBookingDetails, tools } from "./tools"
+import { getCurrentWeather, getFlightBookingDetails, getHotelBookingDetails,tools } from "./tools"
 
 
 export const openai = new OpenAI({
@@ -11,7 +11,8 @@ export const openai = new OpenAI({
 
 const availableFunctions = {
     getCurrentWeather,
-    getBookingDetails
+    getHotelBookingDetails,
+    getFlightBookingDetails
 }
 async function getChatResponse(chatMessages) {
     try {
@@ -44,6 +45,7 @@ async function agent(query) {
         messages.push(message)
         if (finishReason === "stop") {
             console.log("message.content", message.content)
+            document.getElementById('summary-weather').textContent = message.content
             console.log("AGENT ENDING")
             return
         }else if (finishReason === "tool_calls") {  
@@ -54,6 +56,12 @@ async function agent(query) {
                 const functionResponse = await functionToCall(functionArgs)
                 console.log("functionName:", functionName)
                 console.log("functionResponse:", functionResponse)
+                if(functionName === "getFlightBookingDetails"){
+                    document.getElementById('summary-flights').textContent = functionResponse
+                    
+                }else if(functionName === "getHotelBookingDetails"){
+                    document.getElementById('summary-hotel').textContent = functionResponse
+                }
                 messages.push({
                     tool_call_id: toolCall.id,
                     role: "tool",
@@ -138,8 +146,9 @@ document.getElementById('btn-plan')?.addEventListener('click', () => {
     // Show the summary screen
     showScreen(screenSummary)
 
-    agent(`I am planning a trip from ${formData.fromCity} to ${formData.toCity} for ${formData.travellers} travellers between ${formData.dateFrom} and ${formData.dateTo}. My budget is $${formData.budget}. Can you provide flight and hotel booking details along ith the weather condition of the city I go to? plase provide the answer following this template: "You can expect the weather to be quite xxxx. Low will be xxx and high will be xxx".`)
+    agent(`I am planning a trip from ${formData.fromCity} to ${formData.toCity} for ${formData.travellers} travellers between ${formData.dateFrom} and ${formData.dateTo}. My budget is $${formData.budget}. Can you provide flight and hotel booking details along with the weather condition of the city I go to? plase provide the answer following this template: "You can expect the weather to be quite xxxx. Low will be xxx and high will be xxx".`)
 })
+
 
 // Function to populate trip summary with form data
 const populateTripSummary = (data) => {
@@ -175,14 +184,34 @@ const populateTripSummary = (data) => {
     }
     
     // Generate weather info based on destination
-    const weatherInfo = `You can expect the weather to be quite mild. Low will be 19° and high will be 25°`
+    const weatherInfo = `Downloading...`
     document.getElementById('summary-weather').textContent = weatherInfo
     
     // Generate flight info based on budget and travellers
-    const flightInfo = `The best option for you is with Delta Airlines with a layover in Oslo`
+    const flightInfo = `Downloading...`
     document.getElementById('summary-flights').textContent = flightInfo
     
     // Generate hotel info based on destination and budget
-    const hotelInfo = `We recommend you stay at the Premiere Inn hotel in central ${data.toCity || 'Paris'}`
+    const hotelInfo = `Loading best Hotel for ${data.toCity || 'your destination'}...`
     document.getElementById('summary-hotel').textContent = hotelInfo
 }
+
+
+// Get all book buttons
+const bookButtons = document.querySelectorAll('.book-btn')
+
+// Add event listeners to each book button
+bookButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+        // Check if this is the hotel booking button (second one) or flight booking button (first one)
+        const isHotelButton = button.closest('.section').querySelector('.section-title').textContent === 'Hotel'
+        
+        if (isHotelButton) {
+            alert('Hotel Booking confirmed! (not really, this is just a demo)')
+        } else {
+            alert('Flight Booking confirmed! (not really, this is just a demo)')
+        }
+        
+        showScreen(screenWelcome)
+    })
+})

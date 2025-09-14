@@ -10,8 +10,12 @@ export async function getCurrentWeather({ city, unit = "celsius" }) {
     }
 }
 
-export async function getBookingDetails() {
-        return "The best airline for your trip is AirExample. The best hotel is HotelExample. The total cost for flights and accommodation is $1200.";
+export async function getFlightBookingDetails() {
+        return "The best airline for your trip is AirExample. The total cost for flights is $800.";
+}
+
+export async function getHotelBookingDetails() {
+        return "The best hotel is HotelExample. The total cost for flights and accommodation is $1200.";
 }
 export const tools = [
     {
@@ -34,8 +38,19 @@ export const tools = [
     {
         type: "function",
         function: {
-            name: "getBookingDetails",
-            description: "Get the flight and hotel booking details",
+            name: "getFlightBookingDetails",
+            description: "Get the flight booking details",
+            parameters: {
+                type: "object",
+                properties: {}
+            }
+        }
+    },
+    {
+        type: "function",
+        function: {
+            name: "getHotelBookingDetails",
+            description: "Get the hotel booking details",
             parameters: {
                 type: "object",
                 properties: {}
